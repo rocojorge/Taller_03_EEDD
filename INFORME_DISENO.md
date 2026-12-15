@@ -20,7 +20,7 @@ La clase `Arco` representa un enlace dirigido mediante dos indices enteros. Los 
 | `Grafo` | Leer archivos, asignar indices y construir matriz, lista de adyacencia y lista de arcos. |
 | `Busqueda` | Ejecutar BFS y DFS, y reconstruir el camino con el vector de predecesores. |
 | `Mediciones` | Repetir cada busqueda diez veces, calcular el promedio e imprimir caminos. |
-| `red.cpp` | Leer la consulta, validar articulos y mostrar resultados. |
+| `red.cpp` | Mostrar el menu, ejecutar consultas individuales y recorrer la bateria de once pares. |
 
 Se evita usar herencia porque no aporta una relacion real en este dominio. La POO se aplica mediante clases con estado privado, metodos publicos y responsabilidades separadas.
 
@@ -67,7 +67,7 @@ La matriz deberia ocupar mas memoria por su crecimiento cuadratico. La lista de 
 ## 9. Aspectos a completar en el informe final
 
 1. Identificar integrantes, RUT, carrera, usuarios de GitHub y URL del repositorio.
-2. Registrar los caminos y clics de los once pares.
-3. Completar la tabla de tiempos para BFS y DFS en las tres representaciones.
+2. Elegir la opcion de bateria del menu y registrar los caminos y clics de los once pares.
+3. Completar la tabla de tiempos para BFS y DFS en las tres representaciones usando la salida del programa.
 4. Completar la tabla de memoria con ejecuciones controladas.
 5. Responder las nueve preguntas usando las mediciones y explicar cualquier resultado inesperado.

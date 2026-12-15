@@ -2,10 +2,10 @@ INFORME TALLER 3 - RED DE ARTICULOS DE WIKIPEDIA
 Estructuras de Datos - Grafos, BFS y DFS en C++
 
 Integrantes:
-- Nombre:
-- RUT:
-- Carrera:
-- Usuario de GitHub:
+- Nombre: Gabriel Melero
+- RUT: 40017058-4 
+- Carrera: ICCI
+- Usuario de GitHub: rocojorge
 
 Repositorio:
 https://github.com/rocojorge/Taller_03_EEDD

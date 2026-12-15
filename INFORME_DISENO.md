@@ -56,7 +56,7 @@ La matriz suele ocupar mas memoria por sus `V^2` posiciones. La lista de arcos s
 
 El cronometro se inicia justo antes de BFS o DFS y se detiene justo despues. No incluye lectura de archivos ni construccion del grafo, como pide el enunciado. Cada combinacion de par, algoritmo y representacion se repite diez veces y se informa el promedio en milisegundos.
 
-Para memoria se recomienda ejecutar tres veces construyendo una sola representacion y una vez sin construir grafos. La medicion debe anotarse con el mismo ejecutable, mismos datos y condiciones comparables. No se deben mezclar memoria de carga de archivos con la memoria propia de una representacion si el objetivo es comparar estructuras.
+Para memoria, la opcion correspondiente del menu permite ejecutar una vez sin construir grafos y una vez construyendo una sola representacion. El proceso queda pausado para medir su `Working Set` en el Administrador de tareas. La medicion debe hacerse con el mismo ejecutable, mismos datos y condiciones comparables. No se deben mezclar memoria de carga de archivos con la memoria propia de una representacion si el objetivo es comparar estructuras.
 
 ## 8. Defensa de las hipotesis
 

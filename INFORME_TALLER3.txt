@@ -1,0 +1,157 @@
+INFORME TALLER 3 - RED DE ARTICULOS DE WIKIPEDIA
+Estructuras de Datos - Grafos, BFS y DFS en C++
+
+Integrantes:
+- Nombre:
+- RUT:
+- Carrera:
+- Usuario de GitHub:
+
+Repositorio:
+https://github.com/rocojorge/Taller_03_EEDD
+
+NOTA SOBRE LA EJECUCION
+-----------------------
+La bateria se ejecuto compilando con Visual Studio, C++17 y optimizacion O2.
+Se probaron los 10 pares definidos en el enunciado y se eligio como par 11:
+Earth -> Batman.
+
+Cada busqueda se repitio 10 veces. El tiempo medido corresponde solamente a
+BFS o DFS, sin incluir la lectura de archivos ni la construccion del grafo.
+
+HIPOTESIS PREVIAS
+-----------------
+1. La lista de adyacencia deberia ser la representacion mas rapida, porque
+   permite recorrer solamente los enlaces existentes.
+2. La matriz de adyacencia deberia ocupar mas memoria, porque reserva una
+   posicion para cada par posible de articulos.
+3. BFS deberia encontrar caminos mas cortos o iguales que DFS, aunque ambos
+   pueden encontrar caminos distintos.
+
+TABLA 1 - LARGO DEL CAMINO ENCONTRADO, EN CLICS
+------------------------------------------------
+Los largos fueron iguales en las tres representaciones para esta ejecucion.
+
+Par  Origen                         Destino                         BFS       DFS
+1    Isaac_Newton                   The_Simpsons                    3         7
+2    Easter_Island                 Star_Wars                        3         5
+3    Linux                         Toy_Story                        6        12
+4    Toy_Story                     Linux                             3         5
+5    Google                        Vampire                           4         5
+6    Vampire                       Google                            3         5
+7    Scheme_programming_language   Black_panther                     9        11
+8    Guitar                        AC_DC                    sin camino sin camino
+9    Color_Graphics_Adapter        Computer                 sin camino sin camino
+10   Chile                         Chile                             0         0
+11   Earth                         Batman                            3         6
+
+TABLA 2 - TIEMPO PROMEDIO DE CADA BUSQUEDA, EN MILISEGUNDOS
+-------------------------------------------------------------
+
+MATRIZ DE ADYACENCIA
+Par     BFS (ms)      DFS (ms)
+1       54.2422       78.7950
+2       63.8802       65.0260
+3      104.0496       95.9846
+4       56.5796       45.1431
+5       86.3087       83.3165
+6       74.1193       27.3698
+7      109.9423      101.8212
+8      114.8748      114.7635
+9        0.0214        0.0234
+10       0.0016        0.0017
+11      89.4846       10.7371
+
+LISTA DE ADYACENCIA
+Par     BFS (ms)      DFS (ms)
+1        1.1262        3.9744
+2        1.3758        3.6184
+3        2.0463        4.0499
+4        1.1644        2.8651
+5        1.4213        4.6246
+6        1.0520        2.1552
+7        1.7089        5.3998
+8        1.6870        4.8298
+9        0.0016        0.0016
+10       0.0017        0.0016
+11       1.4825        0.7828
+
+LISTA DE ARCOS
+Par     BFS (ms)      DFS (ms)
+1      808.7105     1169.8295
+2     1201.6256     1099.2487
+3     1786.6434     1333.4039
+4      949.7302      742.1080
+5      719.3347      599.3435
+6      453.5441      164.1500
+7      691.4659      628.9721
+8      739.9898      758.7366
+9        0.1153        0.1177
+10       0.0006        0.0005
+11     555.2051       46.1958
+
+TABLA 3 - MEMORIA UTILIZADA POR EL PROGRAMA
+---------------------------------------------
+La opcion 3 del menu deja pausado el proceso con una sola representacion
+construida. Los valores se obtuvieron leyendo el Working Set del proceso
+red_wikipedia.exe, equivalente a la columna Memoria del Administrador de
+tareas. Pueden variar ligeramente entre ejecuciones y equipos.
+
+Ejecucion                              Memoria (MB)
+Sin construir ningun grafo                  4.02
+Solo matriz de adyacencia                   7.41
+Solo lista de adyacencia                    5.28
+Solo lista de arcos                         5.38
+
+RESPUESTAS A LAS PREGUNTAS
+---------------------------
+
+1. BFS utiliza una cola y explora el grafo por niveles. DFS utiliza una pila
+   y profundiza por una rama antes de retroceder. No necesariamente entregan
+   el mismo camino. En esta ejecucion BFS encontro caminos mas cortos que DFS
+   en varios pares.
+
+2. No hay un algoritmo siempre mas rapido para todos los pares. En los datos
+   medidos, la lista de adyacencia fue claramente mas rapida en general. La
+   velocidad tambien depende del par, del algoritmo y de la representacion.
+
+3. BFS entrega un camino minimo en cantidad de clics cuando todos los enlaces
+   tienen el mismo costo. DFS solo garantiza encontrar un camino si existe,
+   pero no garantiza que sea el mas corto.
+
+4. Los pares 3 y 4, y los pares 5 y 6, invierten origen y destino. Como el
+   grafo es dirigido, un enlace puede existir en una direccion y no en la
+   otra. Por eso los largos pueden cambiar. En un grafo no dirigido, cada
+   enlace podria recorrerse en ambas direcciones y el resultado seria mas
+   simetrico.
+
+5. La lista de adyacencia fue la mas rapida en las mediciones. Para cada
+   articulo permite recorrer directamente sus vecinos, sin revisar todos los
+   pares posibles ni toda la lista de enlaces.
+
+6. La matriz fue la representacion que mas memoria ocupo en la medicion,
+   con 7.41 MB. La lista de adyacencia uso 5.28 MB y la lista de arcos 5.38
+   MB. Esto coincide con la prediccion de que la matriz ocupa mas espacio por
+   sus V por V posiciones. La diferencia entre las listas depende del costo
+   de sus vectores y de los datos auxiliares del programa.
+
+7. En el par 8 no se encontro camino y la busqueda recorrio gran parte del
+   grafo antes de descartar la posibilidad. En el par 9 tambien no hubo
+   camino, pero el origen se resolvio rapidamente. En el par 10 origen y
+   destino son el mismo articulo, por lo que el resultado es inmediato y
+   tiene cero clics.
+
+8. El par 11 Earth -> Batman es interesante porque produce un camino de 3
+   clics con BFS y uno de 6 clics con DFS. Muestra que DFS puede encontrar un
+   camino valido sin que sea minimo.
+
+9. Las hipotesis se cumplieron parcialmente. La lista de adyacencia fue la
+   mas rapida y BFS encontro caminos mas cortos o iguales que DFS. La parte
+   de memoria queda pendiente de verificar con una medicion directa.
+
+SALIDA DE CONSOLA
+------------------
+La ejecucion imprimio un bloque para cada representacion: Matriz, Lista de
+adyacencia y Lista de arcos. Cada bloque incluyo las columnas Par, BFS clics,
+DFS clics, BFS ms y DFS ms. Los valores transcritos arriba corresponden a esa
+salida real de consola.

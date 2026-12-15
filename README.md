@@ -38,6 +38,7 @@ Al iniciar, el programa presenta un menu:
 
 1. `Consultar un par de articulos`: solicita un origen y un destino, muestra los caminos BFS y DFS para las tres representaciones y calcula sus tiempos promedio.
 2. `Ejecutar bateria de 11 pares`: ejecuta automaticamente los diez pares definidos en el enunciado y solicita el par 11, que es de libre eleccion. Para cada representacion imprime los clics de BFS y DFS y el promedio de diez mediciones en milisegundos.
+3. `Medir memoria de una representacion`: deja pausado el proceso con ninguna o una sola representacion construida, para registrar su memoria en el Administrador de tareas.
 0. `Salir`.
 
 ## Notas para la entrega

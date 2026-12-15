@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -41,7 +42,14 @@ namespace {
     }
 
     void ejecutarConsultaIndividual(const std::string& rutaArticulos,
-        const std::string& rutaEnlaces, const Grafo& grafoConsulta) {
+        const std::string& rutaEnlaces) {
+        Grafo grafoConsulta;
+        if (!grafoConsulta.cargar(rutaArticulos, rutaEnlaces,
+            Representacion::LISTA_ADYACENCIA)) {
+            std::cout << "No se pudieron cargar los archivos de datos.\n";
+            return;
+        }
+
         std::string origenNombre;
         std::string destinoNombre;
         std::cout << "\nArticulo de origen: ";
@@ -65,7 +73,7 @@ namespace {
     }
 
     void ejecutarBateria(const std::string& rutaArticulos,
-        const std::string& rutaEnlaces, const Grafo& grafoConsulta) {
+        const std::string& rutaEnlaces) {
         std::vector<ParPrueba> pares = {
             { "Isaac_Newton", "The_Simpsons" },
             { "Easter_Island", "Star_Wars" },
@@ -132,34 +140,65 @@ namespace {
             }
         }
     }
+
+    void ejecutarMedicionMemoria(const std::string& rutaArticulos,
+        const std::string& rutaEnlaces) {
+        int opcion = -1;
+        std::cout << "\n=== Medicion de memoria ===\n";
+        std::cout << "1. Sin construir ningun grafo\n";
+        std::cout << "2. Solo matriz de adyacencia\n";
+        std::cout << "3. Solo lista de adyacencia\n";
+        std::cout << "4. Solo lista de arcos\n";
+        std::cout << "0. Volver al menu\n";
+        std::cout << "Seleccione una opcion: ";
+        std::cin >> opcion;
+
+        if (opcion == 0) return;
+
+        Grafo grafo;
+        if (opcion == 1) {
+            std::cout << "No se construira ningun grafo.\n";
+        } else {
+            Representacion representacion = Representacion::MATRIZ;
+            if (opcion == 3) representacion = Representacion::LISTA_ADYACENCIA;
+            if (opcion == 4) representacion = Representacion::LISTA_ARCOS;
+
+            if (!grafo.cargar(rutaArticulos, rutaEnlaces, representacion)) {
+                std::cout << "No se pudieron cargar los archivos de datos.\n";
+                return;
+            }
+            std::cout << "Grafo construido con " << grafo.cantidadArticulos()
+                << " articulos y " << grafo.cantidadArcos() << " enlaces.\n";
+        }
+
+        std::cout << "Mida la memoria de red_wikipedia.exe en el Administrador"
+            << " de tareas.\n";
+        std::cout << "Presione ENTER para volver al menu...";
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.get();
+    }
 }
 
 int main(int argc, char* argv[]) {
     const std::string rutaArticulos = argc >= 2 ? argv[1] : "articulos.txt";
     const std::string rutaEnlaces = argc >= 3 ? argv[2] : "enlaces.txt";
 
-    Grafo grafoConsulta;
-    if (!grafoConsulta.cargar(rutaArticulos, rutaEnlaces, Representacion::LISTA_ADYACENCIA)) {
-        std::cout << "No se pudieron cargar los archivos de datos.\n";
-        return 1;
-    }
-
-    std::cout << "Articulos cargados: " << grafoConsulta.cantidadArticulos() << '\n';
-    std::cout << "Enlaces cargados: " << grafoConsulta.cantidadArcos() << '\n';
-
     int opcion = -1;
     while (opcion != 0) {
         std::cout << "\n=== Menu principal ===\n";
         std::cout << "1. Consultar un par de articulos\n";
         std::cout << "2. Ejecutar bateria de 11 pares\n";
+        std::cout << "3. Medir memoria de una representacion\n";
         std::cout << "0. Salir\n";
         std::cout << "Seleccione una opcion: ";
         std::cin >> opcion;
 
         if (opcion == 1) {
-            ejecutarConsultaIndividual(rutaArticulos, rutaEnlaces, grafoConsulta);
+            ejecutarConsultaIndividual(rutaArticulos, rutaEnlaces);
         } else if (opcion == 2) {
-            ejecutarBateria(rutaArticulos, rutaEnlaces, grafoConsulta);
+            ejecutarBateria(rutaArticulos, rutaEnlaces);
+        } else if (opcion == 3) {
+            ejecutarMedicionMemoria(rutaArticulos, rutaEnlaces);
         } else if (opcion != 0) {
             std::cout << "Opcion no valida.\n";
         }
